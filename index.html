@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise For You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-bg: #fff0f5;
+            --dark-pink: #ff69b4;
+            --soft-white: rgba(255, 255, 255, 0.85);
+            --border-pink: #ffb6c1;
+        }
+
+        body {
+            background-color: var(--pink-bg);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Prevents scrollbars during heart rain */
+        }
+
+        /* Floral Border */
+        .floral-frame {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 20px solid transparent;
+            border-image: url('https://www.transparenttextures.com/patterns/pinstriped-suit.png'); /* Pattern base */
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .floral-decor {
+            position: absolute;
+            font-size: 30px;
+            z-index: 11;
+        }
+
+        /* Container Styling */
+        .container {
+            background: var(--soft-white);
+            padding: 3rem;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+            text-align: center;
+            max-width: 450px;
+            width: 85%;
+            border: 4px solid white;
+            position: relative;
+            z-index: 5;
+            backdrop-filter: blur(5px);
+        }
+
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--dark-pink);
+            margin-top: 0;
+        }
+
+        /* Media Spaces */
+        .media-slot {
+            width: 100%;
+            height: 220px;
+            background: #ffebee;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--border-pink);
+            overflow: hidden;
+        }
+
+        .media-slot img, .media-slot video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Logic for Switching Pages */
+        .page { display: none; animation: fadeIn 0.6s ease-out; }
+        .active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Buttons */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 2px solid var(--dark-pink);
+            background: white;
+            color: var(--dark-pink);
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 600;
+            transition: 0.3s all;
+        }
+
+        .btn:hover {
+            background: var(--dark-pink);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .proposal-btns {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            min-height: 100px;
+        }
+
+        #yes-btn {
+            background-color: #ff1493;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        #no-btn {
+            background-color: #888;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* Heart Animation */
+        .heart-particle {
+            position: fixed;
+            color: #ff1493;
+            top: -20px;
+            user-select: none;
+            z-index: 1000;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="floral-frame"></div>
+<div class="floral-decor" style="top:10px; left:10px;">🌸</div>
+<div class="floral-decor" style="top:10px; right:10px;">🌹</div>
+<div class="floral-decor" style="bottom:10px; left:10px;">🌷</div>
+<div class="floral-decor" style="bottom:10px; right:10px;">🌺</div>
+
+<div class="container">
+    
+    <div id="page1" class="page active">
+        <div class="media-slot">
+            <p style="color: #db7093;"><img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExenpsb3A3aHNndmw5Y2xpNTUyaDZ5MWF5Y2FtMm5iY2MxMHQ2ZG11ayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Ie4CIIvQS0bk3zwZlM/giphy.gif"></p>
+        </div>
+        <h2>Question 1</h2>
+        <p>What is your favorite chocolate?</p>
+        <button class="btn" onclick="showPage('page2')">a) KitKat</button>
+        <button class="btn" onclick="showPage('page2')">b) Dairy Milk</button>
+        <button class="btn" onclick="showPage('page2')">c) Kinder Joy</button>
+    </div>
+
+    <div id="page2" class="page">
+        <h2>Question 2</h2>
+        <p>What do you like more?</p>
+        <button class="btn" onclick="showPage('page3')">a) Flowers</button>
+        <button class="btn" onclick="showPage('page3')">b) Food</button>
+        <button class="btn" onclick="showPage('page3')">c) Both</button>
+    </div>
+
+    <div id="page3" class="page">
+        <h2>Question 3</h2>
+        <p>What do you think of me?</p>
+        <button class="btn" onclick="alert('Try again! I know you think better of me 😜')">a) You're smart and cool</button>
+        <button class="btn" onclick="alert('Only friends? Look again! 💔')">b) You're not cool and only my friend</button>
+        <button class="btn" onclick="showPage('page4')">c) You're THE BEST</button>
+    </div>
+
+    <div id="page4" class="page">
+        <div class="media-slot" >
+            <p style="color: #db7093;"><img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExYm42cmE5ZHQxMTh2OGl2ZWQ2YXF2d2tidzd0NWZvcGtjYXRrOTdiNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ozc0un4foEDV8jx5N4/giphy.gif" alt=""></p>
+        </div>
+        <h2>One Last Thing...</h2>
+        <p>Now that you've come this far and already think I'm <b>THE BEST</b>... Will you not be my Valentine this year?</p>
+        <div class="proposal-btns">
+            <button id="yes-btn" onclick="celebrate()">YES</button>
+            <button id="no-btn" onclick="shrinkNo()">No</button>
+        </div>
+    </div>
+
+    <div id="page5" class="page">
+        <h1 style="font-size: 2.5rem;">Yay! It's a Date! 💖</h1>
+        <div class="media-slot" style="border: none; background: transparent;">
+            <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZmNsY3FiYXJseHRlbmdkYWR6NjIxb3g0bXNmbGl6azh6djQxdWF1NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/fUQ4rhUZJYiQsas6WD/giphy.gif" alt="">
+            <br><p style="font-size: 60px;">💑✨💌</p>
+        </div>
+        <p>Thank you for your consideration, I'll make sure you do not regret choosing me as your valentine!</p>
+    </div>
+
+</div>
+
+<script>
+    let yesScale = 1;
+
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+    }
+
+    function shrinkNo() {
+        // Enlarge Yes
+        yesScale += 0.5;
+        const yesBtn = document.getElementById('yes-btn');
+        yesBtn.style.transform = `scale(${yesScale})`;
+        
+        // Move No button randomly to be playful
+        const noBtn = document.getElementById('no-btn');
+        noBtn.style.position = 'absolute';
+        noBtn.style.top = Math.random() * 80 + '%';
+        noBtn.style.left = Math.random() * 80 + '%';
+    }
+
+    function celebrate() {
+        showPage('page5');
+        
+        // Change background to deeper pink
+        document.body.style.backgroundColor = "#ffb6c1";
+        
+        // Trigger Heart Rain
+        for (let i = 0; i < 100; i++) {
+            setTimeout(createHeart, i * 150);
+        }
+    }
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart-particle');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+        heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+        
+        document.body.appendChild(heart);
+        
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+</script>
+
+</body>
+</html>
